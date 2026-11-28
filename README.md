@@ -75,7 +75,7 @@ Si ya tenés un `.env`, conservá su configuración y completá las variables ne
 | `backend/.env` | `JWT_SECRET` | Secreto de la aplicación para firmar y verificar los JWT del backend. Definí un valor aleatorio privado. |
 | `backend/.env` | `PORT` | Puerto de la API. Valor predeterminado `4000`. |
 | `backend/.env` | `NODE_ENV` | Entorno del backend. Valor predeterminado `development`. |
-| `backend/.env` | `FRONTEND_URL` | URL de la aplicación que se usa en los enlaces de recuperación. Valor predeterminado `http://localhost:5173`. |
+| `backend/.env` | `FRONTEND_URL` | URL de la aplicación que se usa en los enlaces de recuperación, por ejemplo `http://localhost:5173`. Es obligatoria: sin ella el backend no arranca. |
 | `backend/.env` | `MAIL_USUARIO` | Cuenta de Gmail desde la que se envían los correos de recuperación. |
 | `backend/.env` | `MAIL_CONTRASENA` | Contraseña de aplicación de la cuenta de Gmail. |
 | `frontend/.env` | `VITE_API_URL` | URL base de la API, por ejemplo `http://localhost:4000`. Es obligatoria: sin ella el frontend no arranca. |

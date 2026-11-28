@@ -7,9 +7,13 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET ?? '',
   mailUsuario: process.env.MAIL_USUARIO ?? '',
   mailContrasena: (process.env.MAIL_CONTRASENA ?? '').replace(/\s/g, ''),
-  frontendUrl: (process.env.FRONTEND_URL ?? 'http://localhost:5173').replace(/\/+$/, ''),
+  frontendUrl: (process.env.FRONTEND_URL ?? '').replace(/\/+$/, ''),
 }
 
 if (!env.jwtSecret) {
   throw new Error('Falta la variable de entorno JWT_SECRET')
+}
+
+if (!env.frontendUrl) {
+  throw new Error('Falta la variable de entorno FRONTEND_URL')
 }
