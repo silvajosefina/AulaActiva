@@ -1,10 +1,11 @@
 
 import axios from 'axios'
+import { API_URL } from '../config/env'
 import { getSession } from './auth'
 
 // Instancia de Axios para las consultas que requieren autenticación.
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:4000',
+  baseURL: API_URL,
 })
 
 // Antes de cada petición, incorporamos el token de la sesión actual.
