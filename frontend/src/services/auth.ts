@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { API_URL } from '../config/env'
 
 export type RolUsuario = 'DOCENTE' | 'ALUMNO'
 
@@ -31,7 +32,7 @@ const TOKEN_KEY = 'aulaactiva_token'
 const USER_KEY = 'aulaactiva_user'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:4000',
+  baseURL: API_URL,
 })
 
 export async function login(usuario: string, contrasena: string): Promise<LoginResult> {

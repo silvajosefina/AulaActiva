@@ -78,7 +78,7 @@ Si ya tenés un `.env`, conservá su configuración y completá las variables ne
 | `backend/.env` | `FRONTEND_URL` | URL de la aplicación que se usa en los enlaces de recuperación. Valor predeterminado `http://localhost:5173`. |
 | `backend/.env` | `MAIL_USUARIO` | Cuenta de Gmail desde la que se envían los correos de recuperación. |
 | `backend/.env` | `MAIL_CONTRASENA` | Contraseña de aplicación de la cuenta de Gmail. |
-| `frontend/.env` | `VITE_API_URL` | URL base de la API. Valor predeterminado `http://localhost:4000`. |
+| `frontend/.env` | `VITE_API_URL` | URL base de la API, por ejemplo `http://localhost:4000`. Es obligatoria: sin ella el frontend no arranca. |
 
 En el panel de tu proyecto de Supabase, abrí **Connect** y copiá las cadenas **Transaction pooler** y **Session pooler** a `DATABASE_URL` y `DIRECT_URL`, respectivamente. Completá las credenciales en `backend/.env` y agregá `pgbouncer=true` a `DATABASE_URL` si la cadena aún no lo incluye. [Conexión a PostgreSQL en Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Configuración de Prisma en Supabase](https://supabase.com/docs/guides/database/prisma)
 

@@ -1,7 +1,6 @@
 import axios from 'axios';
+import { API_URL } from '../config/env';
 import { getSession } from './auth';
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
 
 export interface RegistroAsistenciaDto {
   legajoAlumno: number;
