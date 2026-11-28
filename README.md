@@ -75,10 +75,10 @@ Si ya tenés un `.env`, conservá su configuración y completá las variables ne
 | `backend/.env` | `JWT_SECRET` | Secreto de la aplicación para firmar y verificar los JWT del backend. Definí un valor aleatorio privado. |
 | `backend/.env` | `PORT` | Puerto de la API. Valor predeterminado `4000`. |
 | `backend/.env` | `NODE_ENV` | Entorno del backend. Valor predeterminado `development`. |
-| `backend/.env` | `FRONTEND_URL` | URL de la aplicación que se usa en los enlaces de recuperación, por ejemplo `http://localhost:5173`. Es obligatoria: sin ella el backend no arranca. |
+| `backend/.env` | `FRONTEND_URL` | URL donde corre el frontend. Se usa en los enlaces de recuperación. Es obligatoria: sin ella el backend no arranca. |
 | `backend/.env` | `MAIL_USUARIO` | Cuenta de Gmail desde la que se envían los correos de recuperación. |
 | `backend/.env` | `MAIL_CONTRASENA` | Contraseña de aplicación de la cuenta de Gmail. |
-| `frontend/.env` | `VITE_API_URL` | URL base de la API, por ejemplo `http://localhost:4000`. Es obligatoria: sin ella el frontend no arranca. |
+| `frontend/.env` | `VITE_API_URL` | URL donde corre el backend. Es obligatoria: sin ella el frontend no arranca. |
 
 En el panel de tu proyecto de Supabase, abrí **Connect** y copiá las cadenas **Transaction pooler** y **Session pooler** a `DATABASE_URL` y `DIRECT_URL`, respectivamente. Completá las credenciales en `backend/.env` y agregá `pgbouncer=true` a `DATABASE_URL` si la cadena aún no lo incluye. [Conexión a PostgreSQL en Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Configuración de Prisma en Supabase](https://supabase.com/docs/guides/database/prisma)
 
@@ -102,7 +102,7 @@ Iniciá el servidor desde `backend/`:
 npm run dev
 ```
 
-La API escucha en `http://localhost:4000` con la configuración predeterminada. Para comprobar que responde, abrí `http://localhost:4000/health` en el navegador. La respuesta esperada es `{"status":"ok"}`.
+La terminal muestra el puerto en el que escucha la API. Para comprobar que responde, abrí la ruta `/health` de la URL donde corre el backend en el navegador. La respuesta esperada es `{"status":"ok"}`.
 
 ### 3. Ejecutar el frontend
 
@@ -114,7 +114,7 @@ npm ci
 npm run dev
 ```
 
-Abrí `http://localhost:5173`. Si cambiás el puerto de la API, actualizá `VITE_API_URL`. Si Vite usa otro puerto, actualizá `FRONTEND_URL` para que los enlaces de recuperación apunten a la aplicación.
+Abrí en el navegador la dirección que muestra Vite en la terminal. Si cambiás el puerto de la API, actualizá `VITE_API_URL`. Si Vite usa otro puerto, actualizá `FRONTEND_URL` para que los enlaces de recuperación apunten a la aplicación.
 
 ### Datos de prueba
 
