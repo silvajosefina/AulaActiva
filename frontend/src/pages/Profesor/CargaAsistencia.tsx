@@ -1,4 +1,5 @@
 import { useMemo, useState, useEffect } from "react";
+import axios from "axios";
 import { useNavigate, useLocation } from "react-router-dom";
 import { getCursosDocente, type CursoDocente } from "../../services/docenteService";
 import {
@@ -50,6 +51,9 @@ import {
 import "./CargaAsistencia.css";
 
 const { Sider, Header, Content } = Layout;
+
+const mensajeDeError = (error: unknown, porDefecto: string) =>
+  (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) || porDefecto;
 const { Title, Text } = Typography;
 
 type EstadoAsistencia = "PRESENTE" | "AUSENTE" | "TARDANZA" | "JUSTIFICADA" | "SUSPENDIDA";
@@ -136,26 +140,26 @@ export default function CargaAsistencia() {
 
         // Mapeamos los estados existentes a los alumnos
         const mapaAsistencias = new Map<number, EstadoAsistencia>();
-        asistenciasPrevias.forEach((item: any) => {
+        asistenciasPrevias.forEach((item: RegistroAsistenciaDto) => {
           mapaAsistencias.set(item.legajoAlumno, item.estado);
         });
 
-        const alumnosConEstado: Alumno[] = listaAlumnos.map((alum: any) => ({
+        const alumnosConEstado: Alumno[] = listaAlumnos.map((alum: Omit<Alumno, "estado">) => ({
           ...alum,
           estado: mapaAsistencias.get(alum.legajoAlumno) || undefined,
         }));
 
         setAlumnos(alumnosConEstado);
-      } catch (error: any) {
+      } catch (error) {
         console.error(error);
-        messageApi.error(error.response?.data?.message || "Error al cargar los datos del curso.");
+        messageApi.error(mensajeDeError(error, "Error al cargar los datos del curso."));
       } finally {
         setLoading(false);
       }
     };
 
     cargarDatosBackend();
-  }, [idCurso, fecha]);
+  }, [idCurso, fecha, messageApi]);
 
   const presentes = alumnos.filter((a) => a.estado === "PRESENTE").length;
   const ausentes = alumnos.filter((a) => a.estado === "AUSENTE").length;
@@ -210,9 +214,9 @@ export default function CargaAsistencia() {
 
       await guardarAsistenciaCurso(idCurso, fechaStr, registros);
       messageApi.success("¡Asistencia guardada correctamente en el servidor!");
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
-      messageApi.error(error.response?.data?.message || "Hubo un error al guardar la asistencia.");
+      messageApi.error(mensajeDeError(error, "Hubo un error al guardar la asistencia."));
     } finally {
       setLoading(false);
     }
