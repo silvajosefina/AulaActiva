@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import axios from 'axios';
 import { Card, Tabs, Form, Input, Button, Avatar, Typography, message } from 'antd';
 import { UserOutlined, LockOutlined, ArrowLeftOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
@@ -14,7 +15,7 @@ export default function PerfilDocente() {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
 
-  const handleUpdatePassword = async (values: any) => {
+  const handleUpdatePassword = async (values: { actual: string; nueva: string }) => {
     setLoading(true);
     try {
       await actualizarPasswordDocente({
@@ -24,15 +25,18 @@ export default function PerfilDocente() {
 
       message.success('Contraseña actualizada con éxito');
       form.resetFields();
-      } catch (error: any) {
-            const errorMsg =
-              error.response?.data?.message ||
-              error.response?.data?.error ||
-              error.response?.data?.mensaje ||
-              error.message ||
-              'Error al actualizar la contraseña';
-            message.error(errorMsg);
-          }finally {
+    } catch (error) {
+      const datos = axios.isAxiosError<{ message?: string; error?: string; mensaje?: string }>(error)
+        ? error.response?.data
+        : undefined;
+      const errorMsg =
+        datos?.message ||
+        datos?.error ||
+        datos?.mensaje ||
+        (error instanceof Error ? error.message : '') ||
+        'Error al actualizar la contraseña';
+      message.error(errorMsg);
+    } finally {
       setLoading(false);
     }
   };
